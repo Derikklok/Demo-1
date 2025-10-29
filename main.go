@@ -2,13 +2,13 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"net/http"
-	
 
 	"github.com/gorilla/mux"
 )
 
-func main(){
+func main() {
 	// Create a new router
 	r := mux.NewRouter()
 
@@ -17,6 +17,7 @@ func main(){
 		fmt.Fprintf(w, "Welcome to the Go REST API!")
 	}).Methods("GET")
 
-
-	fmt.Println("Hello From Go ✨")
+	// Start server
+	fmt.Println("☑️ Server running on port 8080...")
+	log.Fatal(http.ListenAndServe(":8080", r))
 }
